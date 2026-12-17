@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Information</title>
+
+    <style>
+        * {
+            font-family: Arial;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: lightgray;
+        }
+
+        p {
+            color: darkblue;
+            font-size: 16px;
+        }
+
+        #heading {
+            color: red;
+            text-align: center;
+        }
+
+        .course {
+            background-color: lightyellow;
+            padding: 10px;
+        }
+
+        h1, h2 {
+            color: purple;
+        }
+
+        div p {
+            color: green;
+        }
+
+        div > p {
+            font-weight: bold;
+        }
+
+        h2 + p {
+            color: red;
+        }
+
+        h2 ~ p {
+            background-color: lightblue;
+        }
+
+        input[type="text"] {
+            border: 2px solid blue;
+            padding: 8px;
+        }
+
+        button:hover {
+            background-color: green;
+            color: white;
+        }
+
+        input:focus {
+            background-color: lightyellow;
+        }
+
+        li:first-child {
+            color: red;
+        }
+
+        li:last-child {
+            color: blue;
+        }
+
+        li:nth-child(2) {
+            background-color: yellow;
+        }
+
+        .description::first-letter {
+            font-size: 30px;
+            color: red;
+        }
+
+        .description::first-line {
+            font-weight: bold;
+        }
+
+        .course::before {
+            content: "Course: ";
+            color: red;
+        }
+
+        .course::after {
+            content: " - Available";
+            color: green;
+        }
+
+        a:hover {
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 id="heading">Course Information</h1>
+
+    <h2>About Our Courses</h2>
+
+    <div>
+        <p>We provide different technical courses for students.</p>
+
+        <section>
+            <p>Students can learn programming and web development.</p>
+        </section>
+    </div>
+
+    <p>This is a paragraph outside the div.</p>
+
+    <h2>Available Courses</h2>
+
+    <p>Choose your favorite course.</p>
+
+    <p>Learn new technologies and improve your skills.</p>
+
+    <div class="course">
+        <h3>Python Programming</h3>
+        <p>Learn Python from basics to advanced concepts.</p>
+    </div>
+
+    <br>
+
+    <div class="course">
+        <h3>Web Development</h3>
+        <p>Learn HTML, CSS and JavaScript.</p>
+    </div>
+
+    <h2>Course List</h2>
+
+    <ul>
+        <li>Python</li>
+        <li>Java</li>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+
+    <h2>Student Details</h2>
+
+    <div>
+        <p>Name: Sai Teja</p>
+        <p>Branch: CSE (AI & ML)</p>
+        <p>College: SRGEC</p>
+    </div>
+
+    <h2>Registration Form</h2>
+
+    <form>
+        <label>Student Name:</label>
+        <input type="text" placeholder="Enter your name">
+
+        <br><br>
+
+        <label>Email:</label>
+        <input type="email" placeholder="Enter email">
+
+        <br><br>
+
+        <button type="submit">Register</button>
+    </form>
+
+    <h2>Course Links</h2>
+
+    <a href="https://www.w3schools.com/html/">HTML Tutorial</a>
+
+    <br><br>
+
+    <a href="https://www.w3schools.com/css/">CSS Tutorial</a>
+
+    <h2>Description</h2>
+
+    <p class="description">
+        Learning web development helps students create modern websites
+        using HTML, CSS and JavaScript.
+    </p>
+
+</body>
+</html>
