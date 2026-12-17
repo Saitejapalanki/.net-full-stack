@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" routerLink="/">👥 Employee Management</a>
+
+    <button class="navbar-toggler" type="button" aria-label="Toggle navigation" (click)="toggleMenu()">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" [class.show]="menuOpen()">
+      <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <!-- *ngIf: links depend on the logged-in user's role -->
+        <ng-container *ngIf="auth.hasRole('ADMIN')">
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin/dashboard" routerLinkActive="active">Admin Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" routerLink="/admin/employees" routerLinkActive="active">Employees</a>
+          </li>
+        </ng-container>
+
+        <li class="nav-item" *ngIf="auth.hasRole('EMPLOYEE')">
+          <a class="nav-link" routerLink="/employee/dashboard" routerLinkActive="active">My Dashboard</a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="text-light small" *ngIf="auth.isLoggedIn()">
+          {{ auth.currentUser()?.name }}
+          <span class="badge bg-info text-dark ms-1">{{ auth.currentUser()?.role }}</span>
+        </span>
+
+        <!-- *ngIf: Login / Logout depending on authentication -->
+        <a class="btn btn-outline-light btn-sm" routerLink="/login" *ngIf="!auth.isLoggedIn()">Login</a>
+        <button class="btn btn-danger btn-sm" type="button" (click)="logout()" *ngIf="auth.isLoggedIn()">Logout</button>
+      </div>
+    </div>
+  </div>
+</nav>

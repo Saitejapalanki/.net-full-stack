@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palanki Sai Teja | Portfolio</title>
+<style>
+:root{--bg:#f3f6fa;--card:#fff;--fg:#131c2e;--mute:#526079;--accent:#2451d6;--line:#d5deea}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1420;--card:#172033;--fg:#e8eefa;--mute:#9dabc4;--accent:#8aabff;--line:#2a3650}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--accent)}
+.wrap{max-width:880px;margin:auto;padding:0 20px}
+nav{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+nav .wrap{display:flex;gap:20px;flex-wrap:wrap;padding-block:12px}
+nav a{text-decoration:none;color:var(--mute)}
+nav a:hover{color:var(--accent)}
+header{padding-block:88px 64px}
+h1{font-size:clamp(2.4rem,8vw,4.6rem);line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.w{display:inline-block;white-space:nowrap}
+.l{display:inline-block;animation:rise .6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.l{animation:none}html{scroll-behavior:auto}}
+.role{font-size:1.2rem;color:var(--accent);font-weight:600}
+.intro{max-width:62ch;color:var(--mute);margin:12px 0 28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:6px;border:2px solid var(--accent);text-decoration:none;font-weight:600;margin:0 10px 10px 0}
+.btn.main{background:var(--accent);color:var(--bg)}
+section{padding-block:40px;border-top:1px solid var(--line);scroll-margin-top:52px}
+h2{font-size:1.6rem;margin-bottom:22px}
+h3{font-size:1.15rem;line-height:1.4}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px;margin-bottom:18px}
+.card ul{padding-left:20px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:10px 0 14px}
+.card ul.tags{padding:0}
+.tags li{font:13px ui-monospace,Consolas,monospace;border:1px solid var(--line);border-radius:4px;padding:2px 8px}
+dl{display:grid;grid-template-columns:180px 1fr;gap:12px 20px}
+dt{font-weight:600}
+.mute{color:var(--mute)}
+footer{padding-block:24px;color:var(--mute);font-size:14px}
+@media (max-width:560px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:12px}header{padding-block:56px 40px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a href="#about">About</a><a href="#education">Education</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></div></nav>
+<main class="wrap">
+<header>
+<h1 aria-label="Palanki Sai Teja"><span class="w"><span class="l" style="animation-delay:0.00s">P</span><span class="l" style="animation-delay:0.07s">a</span><span class="l" style="animation-delay:0.14s">l</span><span class="l" style="animation-delay:0.21s">a</span><span class="l" style="animation-delay:0.28s">n</span><span class="l" style="animation-delay:0.35s">k</span><span class="l" style="animation-delay:0.42s">i</span></span> <span class="w"><span class="l" style="animation-delay:0.49s">S</span><span class="l" style="animation-delay:0.56s">a</span><span class="l" style="animation-delay:0.63s">i</span></span> <span class="w"><span class="l" style="animation-delay:0.70s">T</span><span class="l" style="animation-delay:0.77s">e</span><span class="l" style="animation-delay:0.84s">j</span><span class="l" style="animation-delay:0.91s">a</span></span></h1>
+<p class="role">Computer Science (AI &amp; ML) Undergraduate</p>
+<p class="intro">I build Python applications and real-time computer vision solutions.</p>
+<a class="btn main" href="#contact">Contact me</a>
+<a class="btn" href="https://github.com/Saitejapalanki" target="_blank" rel="noopener">GitHub</a>
+</header>
+<section id="about"><h2>About</h2>
+<p>I am a Computer Science undergraduate specializing in Artificial Intelligence and Machine Learning, with a foundation in Python, Data Structures and Algorithms, Object-Oriented Programming, DBMS and SQL. I am interested in software development, backend systems and building scalable applications.</p></section>
+<section id="education"><h2>Education</h2>
+<div class="card"><h3>B.Tech, Computer Science &amp; Engineering (AI &amp; ML)</h3><p>Seshadri Rao Gudlavalleru Engineering College</p><p class="mute">2023 – 2027 · CGPA 7.98/10</p></div>
+<div class="card"><h3>Intermediate, MPC</h3><p>Narayana Junior College</p><p class="mute">2021 – 2023 · Score 9.51</p></div></section>
+<section id="skills"><h2>Skills</h2><dl><dt>Languages</dt><dd>Python, SQL</dd><dt>Core CS</dt><dd>Object-Oriented Programming, DBMS, Computer Networks, Operating Systems</dd><dt>Web</dt><dd>HTML, CSS, JavaScript</dd><dt>Database</dt><dd>MySQL, SQL queries, Supabase</dd><dt>Computer vision</dt><dd>OpenCV, MediaPipe, Image Processing</dd></dl></section>
+<section id="projects"><h2>Projects</h2><div class="card"><h3>Sleep Detection Alarm System</h3><ul class="tags"><li>Python</li><li>OpenCV</li><li>MediaPipe</li><li>NumPy</li><li>Pygame</li></ul><ul><li>Developed a real-time driver drowsiness detection application.</li><li>Implemented facial landmark and eye-closure analysis to identify signs of drowsiness.</li><li>Built an automated audio alert using Pygame for real-time warnings.</li><li>Applied real-time video processing and computer vision to a practical safety application.</li></ul></div><div class="card"><h3>HealthBuddy – Healthcare Web Application</h3><ul class="tags"><li>React</li><li>TypeScript</li><li>Tailwind CSS</li><li>Supabase</li></ul><ul><li>Developed a responsive healthcare web application with a modern architecture.</li><li>Built interactive, user-friendly interfaces using Tailwind CSS and shadcn/ui.</li><li>Integrated Supabase for backend and data management.</li><li>Used a Vite-based workflow for development and deployment.</li></ul></div></section>
+<section id="contact"><h2>Certifications</h2>
+<div class="card"><h3>Generative AI with IBM Cloud</h3><p class="mute">SmartBridge Educational Services Pvt. Ltd.</p></div>
+<div class="card"><h3>Quantum Fundamentals Program</h3><p class="mute">Amaravati Quantum Valley, Qubitech &amp; APSCHE</p></div>
+<h2 style="margin-top:36px">Contact</h2>
+<p>Email: <a href="mailto:saitejapalanki@gmail.com">saitejapalanki@gmail.com</a></p>
+<p>Phone: <a href="tel:+919398610613">+91 93986 10613</a></p>
+<p>GitHub: <a href="https://github.com/Saitejapalanki" target="_blank" rel="noopener">github.com/Saitejapalanki</a></p></section>
+</main>
+<footer class="wrap">© 2026 Palanki Sai Teja</footer>
+</body>
+</html>

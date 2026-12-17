@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            height: 200px;
+            width: 200px;
+            padding:0px;
+        }
+        body{
+            background-color:lightblue;
+        }
+
+        #container {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            border: 2px solid black;
+            margin: 20px;
+            background-color:floralwhite;
+            padding: 10px;
+        }
+        p {
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 style="font-family: 'Times New Roman', Times, serif; text-align: center;">Product List</style></h1>
+    <script>
+
+        let body = document.querySelector("body")
+
+        fetch("https://dummyjson.com/products").then(
+            (response) => response.json()).then(
+                (data) => {
+
+                    data.products.map((product) => {
+                        let thumbnailimg = document.createElement("img");
+                        let container = document.createElement('div')
+                        let textContainer = document.createElement('div')
+                        let title = document.createElement('h2')
+                        let price = document.createElement('h3')
+                        let brand = document.createElement('h3')
+                        let discountpercent = document.createElement('h3')
+                        let category = document.createElement('h3')
+                        let ratings = document.createElement('h3')
+                        let description = document.createElement("p")
+                        container.setAttribute("id", "container")
+
+
+                        thumbnailimg.src = product.thumbnail
+                        body.appendChild(container)
+                        container.appendChild(thumbnailimg)
+                        container.appendChild(textContainer)
+                        textContainer.appendChild(title)
+                        textContainer.appendChild(brand)
+                        textContainer.appendChild(category)
+                        textContainer.appendChild(ratings)
+                        textContainer.appendChild(description)
+                        textContainer.appendChild(price)
+                        textContainer.appendChild(discountpercent)
+
+                        title.textContent = product.title
+                        brand.textContent=`Brand:${product.brand}`
+                        category.textContent=`Category:${product.category}`
+                        ratings.textContent=`Ratings:${product.ratings}`
+                        description.textContent=`Description:${product.description}`
+                        price.textContent=`Price:${product.price}`
+                        discountpercent.textContent = `DiscountPercentage :${product.discountPercentage}$%`
+
+
+                    })
+                }).catch((err) => console.log(err)
+                )
+    </script>
+</body>
+
+</html>

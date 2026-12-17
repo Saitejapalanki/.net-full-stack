@@ -1,0 +1,43 @@
+<div class="row justify-content-center">
+  <div class="col-12 col-md-6 col-lg-4">
+    <div class="card shadow-sm">
+      <div class="card-body p-4">
+        <h3 class="card-title text-center mb-4">🔐 Login</h3>
+
+        <!-- *ngIf: error message for invalid credentials -->
+        <div class="alert alert-danger py-2" role="alert" *ngIf="errorMessage">
+          {{ errorMessage }}
+        </div>
+
+        <form #loginForm="ngForm" (ngSubmit)="onLogin()" novalidate>
+          <div class="mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" id="email" name="email" class="form-control"
+                   placeholder="Enter your email" required email
+                   [(ngModel)]="email" #emailCtrl="ngModel"
+                   [class.is-invalid]="emailCtrl.invalid && emailCtrl.touched" />
+            <div class="invalid-feedback">Please enter a valid email.</div>
+          </div>
+
+          <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" name="password" class="form-control"
+                   placeholder="Enter your password" required
+                   [(ngModel)]="password" #passCtrl="ngModel"
+                   [class.is-invalid]="passCtrl.invalid && passCtrl.touched" />
+            <div class="invalid-feedback">Password is required.</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary w-100" [disabled]="loginForm.invalid">Login</button>
+        </form>
+
+        <hr />
+        <div class="small text-muted">
+          <strong>Demo credentials</strong><br />
+          Admin: admin&#64;gmail.com / Admin&#64;123<br />
+          Employee: employee&#64;gmail.com / Employee&#64;123
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

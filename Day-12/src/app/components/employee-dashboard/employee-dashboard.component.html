@@ -1,0 +1,59 @@
+<div class="mb-4">
+  <h2>Welcome, {{ auth.currentUser()?.name }} 👋</h2>
+  <p class="text-muted mb-0">Employee Dashboard - your profile and assigned tasks.</p>
+</div>
+
+<div class="row g-4">
+  <!-- Profile -->
+  <div class="col-lg-4">
+    <div class="card shadow-sm h-100">
+      <div class="card-header"><h5 class="mb-0">My Profile</h5></div>
+      <ul class="list-group list-group-flush" *ngIf="profile; else noProfile">
+        <li class="list-group-item"><strong>Employee ID:</strong> {{ profile.id }}</li>
+        <li class="list-group-item"><strong>Name:</strong> {{ profile.name }}</li>
+        <li class="list-group-item"><strong>Email:</strong> {{ profile.email }}</li>
+        <li class="list-group-item"><strong>Department:</strong> {{ profile.department }}</li>
+        <li class="list-group-item"><strong>Designation:</strong> {{ profile.designation }}</li>
+        <li class="list-group-item"><strong>Phone:</strong> {{ profile.phone }}</li>
+        <li class="list-group-item"><strong>Joined:</strong> {{ profile.joiningDate | date: 'mediumDate' }}</li>
+      </ul>
+      <ng-template #noProfile>
+        <div class="card-body text-muted">Profile not found.</div>
+      </ng-template>
+    </div>
+  </div>
+
+  <!-- Tasks -->
+  <div class="col-lg-8">
+    <div class="card shadow-sm h-100">
+      <div class="card-header"><h5 class="mb-0">Assigned Tasks</h5></div>
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-dark">
+            <tr><th>#</th><th>Task</th><th>Due Date</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <!-- *ngFor: list assigned tasks -->
+            <tr *ngFor="let task of tasks; let i = index">
+              <td>{{ i + 1 }}</td>
+              <td>
+                <div class="fw-semibold">{{ task.title }}</div>
+                <small class="text-muted">{{ task.description }}</small>
+              </td>
+              <td>{{ task.dueDate | date: 'mediumDate' }}</td>
+              <td>
+                <!-- ngSwitch: badge depends on task status -->
+                <ng-container [ngSwitch]="task.status">
+                  <span *ngSwitchCase="'Pending'" class="badge bg-warning text-dark">Pending</span>
+                  <span *ngSwitchCase="'In Progress'" class="badge bg-primary">In Progress</span>
+                  <span *ngSwitchCase="'Completed'" class="badge bg-success">Completed</span>
+                  <span *ngSwitchDefault class="badge bg-secondary">Unknown</span>
+                </ng-container>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

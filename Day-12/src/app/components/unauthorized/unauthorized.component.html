@@ -1,0 +1,10 @@
+<div class="text-center py-5">
+  <h1 class="display-4 text-danger">🚫 403</h1>
+  <h3>Unauthorized</h3>
+  <p class="text-muted">You do not have permission to view this page.</p>
+
+  <a class="btn btn-primary me-2" routerLink="/login" *ngIf="!auth.isLoggedIn()">Go to Login</a>
+  <a class="btn btn-primary" *ngIf="auth.currentUser() as user" [routerLink]="auth.homeRouteFor(user.role)">
+    Back to my dashboard
+  </a>
+</div>
