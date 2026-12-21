@@ -1,0 +1,16 @@
+{"version":1,"projects":{"movie-booking-app":{"projectType":"application","root":"","sourceRoot":"src","architect":{
+"build":{"builder":"@angular/build:application","options":{"outputPath":"dist","index":"src/index.html","browser":"src/main.ts","polyfills":["zone.js"],"tsConfig":"tsconfig.json",
+"styles":["node_modules/bootstrap/dist/css/bootstrap.min.css","src/styles.css"],"scripts":["node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"]}},
+"serve": {
+  "builder": "@angular/build:dev-server",
+  "options": {
+    "buildTarget": "movie-booking-app:build"
+  }
+}
+}
+}
+},
+"cli": {
+"analytics": "dce16a4b-b01e-4801-85be-4481cdef2250"
+}
+}

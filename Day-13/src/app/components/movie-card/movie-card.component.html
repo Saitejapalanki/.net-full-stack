@@ -1,0 +1,44 @@
+<div class="card h-100" appMovieHighlight [appTrendingMovie]="movie.rating">
+  <img class="card-img-top poster" [src]="movie.poster" [alt]="movie.name">
+  <div class="card-body d-flex flex-column">
+    <h5 class="card-title">{{ movie.name | uppercase }}</h5>
+    <div class="mb-2">
+      <span class="badge" [ngClass]="{
+        'bg-success': movie.status === 'Now Showing',
+        'bg-warning text-dark': movie.status === 'Coming Soon',
+        'bg-danger': movie.status === 'Housefull' }">{{ movie.status }}</span>
+    </div>
+    <div>Language: {{ movie.language | lowercase }}</div>
+    <div>Genre: {{ movie.genre | titlecase }}</div>
+    <div>Release: {{ movie.releaseDate | date:'dd-MM-yyyy' }}</div>
+    <div>Duration: {{ movie.duration | movieDuration }}</div>
+    <div [ngStyle]="{ color: ratingColor }">Rating: {{ movie.rating | number:'1.1-1' }}</div>
+    <p class="small my-2">{{ movie.description | slice:0:100 }}...</p>
+    <div>Price: <del>{{ movie.price | currency:'INR' }}</del>
+      <strong [ngStyle]="{ color: movie.discount >= 20 ? 'green' : movie.discount > 0 ? 'blue' : 'black' }">
+        {{ movie.price | discount:movie.discount | currency:'INR' }}</strong></div>
+    <div>Discount: {{ movie.discount / 100 | percent }}</div>
+
+    <div class="mt-2">Seats: {{ movie.seats }} / {{ movie.totalSeats }}</div>
+    <div class="progress mb-2">
+      <div class="progress-bar" [style.width.%]="movie.seats / movie.totalSeats * 100"></div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-1 mb-2">
+      <button class="btn btn-sm" *ngFor="let t of movie.showTimes"
+        [ngClass]="time === t ? 'btn-dark' : 'btn-outline-dark'" (click)="time = t">{{ t }}</button>
+    </div>
+
+    <div class="mt-auto" [ngSwitch]="movie.status">
+      <p class="fw-bold" *ngSwitchCase="'Now Showing'">Book Your Tickets</p>
+      <p class="fw-bold" *ngSwitchCase="'Coming Soon'">Releasing Soon</p>
+      <p class="fw-bold" *ngSwitchCase="'Housefull'">Tickets Unavailable</p>
+    </div>
+
+    <button class="btn btn-primary mb-2" *ngIf="movie.status === 'Now Showing' && movie.seats > 0"
+      (click)="booked.emit(movie)">Book Now</button>
+    <div class="alert alert-danger py-1" *ngIf="movie.seats === 0">Sold Out</div>
+    <div class="alert alert-info py-1" *ngIf="movie.status === 'Coming Soon'">Advance Booking Not Started</div>
+    <button class="btn btn-outline-secondary btn-sm" (click)="viewed.emit(movie)">View Details</button>
+  </div>
+</div>

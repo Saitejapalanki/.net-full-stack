@@ -1,0 +1,22 @@
+<form class="input-group mb-3" (ngSubmit)="search()">
+  <input type="search" class="form-control" name="q" [(ngModel)]="query" placeholder="Search shows by name">
+  <button class="btn btn-primary">Search</button>
+</form>
+<div class="row g-2 mb-4">
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="language">
+    <option value="">All languages</option><option *ngFor="let l of languages" [value]="l">{{ l }}</option></select></div>
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="genre">
+    <option value="">All genres</option><option *ngFor="let g of genres" [value]="g">{{ g }}</option></select></div>
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="rating">
+    <option [ngValue]="0">All ratings</option><option *ngFor="let r of [9, 8, 7, 6]" [ngValue]="r">{{ r }} and above</option></select></div>
+  <div class="col-6 col-md-3"><select class="form-select" [(ngModel)]="status">
+    <option value="">All statuses</option><option *ngFor="let s of statuses" [value]="s">{{ s }}</option></select></div>
+</div>
+<div class="text-center" *ngIf="loading"><div class="spinner-border" role="status"></div></div>
+<div class="alert alert-danger" *ngIf="error">{{ error }}</div>
+<ng-container *ngIf="!loading && !error">
+  <div class="alert alert-warning" *ngIf="!filtered.length">No Shows Found</div>
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let show of filtered"><app-show-card [show]="show" /></div>
+  </div>
+</ng-container>

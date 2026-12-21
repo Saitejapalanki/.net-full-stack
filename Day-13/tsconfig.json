@@ -1,0 +1,2 @@
+{"compilerOptions":{"target":"ES2022","module":"preserve","strict":true,"experimentalDecorators":true,"skipLibCheck":true,"outDir":"dist/tsc"},
+"angularCompilerOptions":{"strictTemplates":true},"files":["src/main.ts"]}

@@ -1,0 +1,35 @@
+<main class="container my-4">
+  <div class="d-flex flex-wrap gap-3 mb-3">
+    <div class="dropdown">
+      <button class="btn btn-primary dropdown-toggle" data-bs-toggle="dropdown">Language: {{ language }}</button>
+      <ul class="dropdown-menu">
+        <li *ngFor="let l of languages">
+          <button class="dropdown-item" (click)="language = l">{{ l }}</button>
+        </li>
+      </ul>
+    </div>
+    <div class="dropdown">
+      <button class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown">Status: {{ status }}</button>
+      <ul class="dropdown-menu">
+        <li *ngFor="let s of statuses">
+          <button class="dropdown-item" (click)="status = s">{{ s }}</button>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="alert alert-success" *ngIf="message">{{ message }}</div>
+  <div class="alert alert-warning" *ngIf="filtered.length === 0">No Movies Found</div>
+
+  <div class="alert alert-secondary" *ngIf="selected">
+    <button class="btn-close float-end" (click)="selected = undefined" aria-label="Close"></button>
+    <strong>Selected movie (debug)</strong>
+    <pre class="mb-0 text-wrap">{{ { id: selected.id, name: selected.name, language: selected.language, price: selected.price, seats: selected.seats, status: selected.status } | json }}</pre>
+  </div>
+
+  <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+    <div class="col" *ngFor="let movie of filtered">
+      <app-movie-card [movie]="movie" (booked)="book($event)" (viewed)="selected = $event" />
+    </div>
+  </div>
+</main>

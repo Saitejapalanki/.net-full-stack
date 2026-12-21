@@ -1,0 +1,15 @@
+{"version":1,"projects":{"hospital-appointment":{"projectType":"application","root":"","sourceRoot":"src","architect":{
+"build":{"builder":"@angular/build:application","options":{"outputPath":"dist","index":"src/index.html","browser":"src/main.ts","polyfills":["zone.js"],"tsConfig":"tsconfig.json","styles":["node_modules/bootstrap/dist/css/bootstrap.min.css"]}},
+"serve": {
+  "builder": "@angular/build:dev-server",
+  "options": {
+    "buildTarget": "hospital-appointment:build"
+  }
+}
+}
+}
+},
+"cli": {
+"analytics": "28105ff8-c9c2-46aa-91b9-8ae782c2ff55"
+}
+}

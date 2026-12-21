@@ -1,0 +1,61 @@
+<div class="card card-body">
+  <h4>Book an appointment</h4>
+  <div class="alert alert-success" *ngIf="success">{{ success }}</div>
+  <p *ngIf="model.patientName">Patient: <strong>{{ model.patientName }}</strong></p>
+  <form #form="ngForm" (ngSubmit)="submit()" novalidate>
+    <label class="form-label">Patient Name</label>
+    <input #nameInput #n="ngModel" class="form-control" name="patientName" [(ngModel)]="model.patientName" required minlength="3">
+    <div class="text-danger small" *ngIf="n.touched && n.invalid">Enter at least 3 characters.</div>
+
+    <label class="form-label mt-2">Email</label>
+    <input #em="ngModel" type="email" class="form-control" name="email" [(ngModel)]="model.email" required email pattern="[^@ ]+@[^@ ]+\.[^@ ]+">
+    <div class="text-danger small" *ngIf="em.touched && em.invalid">Enter a valid email.</div>
+
+    <label class="form-label mt-2">Phone Number</label>
+    <input #ph="ngModel" type="tel" class="form-control" name="phone" [(ngModel)]="model.phone" required pattern="[0-9]{10}">
+    <div class="text-danger small" *ngIf="ph.touched && ph.invalid">Enter exactly 10 digits.</div>
+
+    <label class="form-label mt-2">Age</label>
+    <input #ag="ngModel" type="number" class="form-control" name="age" [(ngModel)]="model.age" required min="1" max="120">
+    <div class="text-danger small" *ngIf="ag.touched && ag.invalid">Age must be between 1 and 120.</div>
+
+    <label class="form-label mt-2 d-block">Gender</label>
+    <div class="form-check form-check-inline" *ngFor="let g of ['Male', 'Female', 'Other']">
+      <input #gn="ngModel" type="radio" class="form-check-input" id="{{ g }}" name="gender" [value]="g" [(ngModel)]="model.gender" required>
+      <label class="form-check-label" for="{{ g }}">{{ g }}</label>
+      <div class="text-danger small" *ngIf="g === 'Male' && gn.touched && gn.invalid">Select a gender.</div>
+    </div>
+
+    <label class="form-label mt-2 d-block">Department</label>
+    <select #dp="ngModel" class="form-select" name="department" [(ngModel)]="model.department" (ngModelChange)="model.doctor = ''" required>
+      <option value="">Select department</option>
+      <option *ngFor="let d of departments" [value]="d">{{ d }}</option></select>
+    <div class="text-danger small" *ngIf="dp.touched && dp.invalid">Select a department.</div>
+
+    <label class="form-label mt-2">Doctor Name</label>
+    <select #dr="ngModel" class="form-select" name="doctor" [(ngModel)]="model.doctor" required>
+      <option value="">Select doctor</option>
+      <option *ngFor="let d of doctors" [value]="d">{{ d }}</option></select>
+    <div class="text-danger small" *ngIf="dr.touched && dr.invalid">Select a doctor.</div>
+
+    <label class="form-label mt-2">Appointment Date</label>
+    <input #dt="ngModel" type="date" class="form-control" name="date" [(ngModel)]="model.date" [min]="today" required appNoPastDate>
+    <div class="text-danger small" *ngIf="dt.touched && dt.invalid">Choose today or a future date.</div>
+
+    <label class="form-label mt-2">Appointment Time</label>
+    <input #tm="ngModel" type="time" class="form-control" name="time" [(ngModel)]="model.time" required>
+    <div class="text-danger small" *ngIf="tm.touched && tm.invalid">Choose a time.</div>
+
+    <label class="form-label mt-2">Reason for Visit</label>
+    <textarea #rs="ngModel" class="form-control" name="reason" [(ngModel)]="model.reason" required minlength="10"></textarea>
+    <div class="text-danger small" *ngIf="rs.touched && rs.invalid">Enter at least 10 characters.</div>
+
+    <div class="form-check my-3">
+      <input #tc="ngModel" type="checkbox" class="form-check-input" id="terms" name="terms" [(ngModel)]="model.terms" required>
+      <label class="form-check-label" for="terms">I accept the Terms and Conditions</label>
+      <div class="text-danger small" *ngIf="tc.touched && tc.invalid">You must accept the terms.</div>
+    </div>
+    <button class="btn btn-primary me-2" [disabled]="form.invalid">Submit</button>
+    <button type="button" class="btn btn-secondary" (click)="resetAppointmentForm()">Reset</button>
+  </form>
+</div>
