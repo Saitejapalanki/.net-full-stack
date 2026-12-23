@@ -1,0 +1,17 @@
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\bin\Debug\net11.0\BankingManagement.exe
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\bin\Debug\net11.0\BankingManagement.deps.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\bin\Debug\net11.0\BankingManagement.runtimeconfig.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\bin\Debug\net11.0\BankingManagement.runtimeconfig.dev.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\bin\Debug\net11.0\BankingManagement.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\bin\Debug\net11.0\BankingManagement.pdb
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.AssemblyInfoInputs.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.AssemblyInfo.cs
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.sourcelink.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\refint\BankingManagement.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.pdb
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingManagement.genruntimeconfig.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\ref\BankingManagement.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-17\obj\Debug\net11.0\BankingM.4E0394D4.Up2Date

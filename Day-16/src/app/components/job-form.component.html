@@ -1,0 +1,108 @@
+<h2>Job application</h2>
+@if (savedId) { <div class="alert alert-success">Application #{{ savedId }} submitted. <a routerLink="/applications" class="alert-link">View applications</a></div> }
+<div class="d-flex flex-wrap gap-2 mb-3">
+  <button type="button" class="btn btn-outline-primary" (click)="loadSample()">Load sample (setValue)</button>
+  <button type="button" class="btn btn-outline-primary" (click)="patchPersonal()">Update name and city (patchValue)</button>
+  <button type="button" class="btn btn-outline-secondary" (click)="resetForm()">Clear (reset)</button>
+  <button type="button" class="btn btn-outline-secondary" (click)="showRaw()">Show values (getRawValue)</button>
+  <button type="button" class="btn btn-outline-warning" (click)="check()">Check errors</button>
+</div>
+@if (raw) { <pre class="bg-dark text-white p-3 rounded">{{ raw }}</pre> }
+
+<form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  @for (s of sections; track s.key) {
+    <div class="card mb-3" [formGroupName]="s.key"><div class="card-body">
+      <h5 class="card-title">{{ s.title }}</h5>
+      <div class="row g-3">
+        @for (f of s.fields; track f.k) {
+          @if (ctl(s.key, f.k).enabled) {
+            <div class="col-12 col-md-6">
+              @if (f.type === 'checkbox') {
+                <div class="form-check">
+                  <input type="checkbox" class="form-check-input" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))">
+                  <label class="form-check-label" [for]="f.k">{{ f.label }}</label>
+                </div>
+              } @else {
+                <label class="form-label" [for]="f.k">{{ f.label }}</label>
+                @switch (f.type) {
+                  @case ('radio') {
+                    <div>@for (o of f.options; track o) {
+                      <div class="form-check form-check-inline">
+                        <input type="radio" class="form-check-input" [id]="f.k + o" [value]="o" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))">
+                        <label class="form-check-label" [for]="f.k + o">{{ o }}</label>
+                      </div> }</div>
+                  }
+                  @case ('select') {
+                    <select class="form-select" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))">
+                      <option value="">Select</option>
+                      @for (o of f.options; track o) { <option [value]="o">{{ o }}</option> }
+                    </select>
+                  }
+                  @case ('textarea') { <textarea class="form-control" rows="2" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))"></textarea> }
+                  @default {
+                    <div [class.input-group]="f.pre">
+                      @if (f.pre) { <span class="input-group-text">{{ f.pre }}</span> }
+                      @switch (f.type) {
+                        @case ('number') { <input type="number" class="form-control" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))"> }
+                        @case ('date') { <input type="date" class="form-control" [max]="today" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))"> }
+                        @case ('password') { <input type="password" class="form-control" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k), f.k)"> }
+                        @default { <input class="form-control" [id]="f.k" [formControlName]="f.k" [class]="cls(ctl(s.key, f.k))"> }
+                      }
+                    </div>
+                  }
+                }
+              }
+              @for (m of messages(ctl(s.key, f.k), f.label, f.k, f.msg); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }
+            </div>
+          }
+        }
+      </div>
+    </div></div>
+  }
+
+  <div class="card mb-3"><div class="card-body" formArrayName="skills">
+    <h5>Technical skills <span class="badge text-bg-secondary">{{ skills.length }}/10</span></h5>
+    @for (g of skills.controls; track g; let i = $index) {
+      <div class="row g-2 mb-2" [formGroupName]="i">
+        <div class="col-md-5"><input class="form-control" placeholder="Skill name" aria-label="Skill name" formControlName="name" [class]="cls(g.controls.name)">
+          @for (m of messages(g.controls.name, 'Skill name'); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }</div>
+        <div class="col-md-5"><select class="form-select" aria-label="Proficiency" formControlName="level" [class]="cls(g.controls.level)">
+            <option value="">Proficiency</option>@for (l of levels; track l) { <option [value]="l">{{ l }}</option> }</select>
+          @for (m of messages(g.controls.level, 'Proficiency'); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }</div>
+        <div class="col-md-2"><button type="button" class="btn btn-outline-danger w-100" [disabled]="skills.length === 1" (click)="removeSkill(i)">Remove Skill</button></div>
+      </div>
+    }
+    @if (skills.hasError('duplicateSkill')) { <div class="alert alert-danger">Skill names must be unique.</div> }
+    <button type="button" class="btn btn-outline-primary" [disabled]="skills.length >= 10" (click)="addSkill()">Add Skill</button>
+  </div></div>
+
+  <div class="card mb-3"><div class="card-body" formArrayName="projects">
+    <h5>Projects</h5>
+    @for (g of projects.controls; track g; let i = $index) {
+      <div class="row g-2 border-bottom pb-3 mb-3" [formGroupName]="i">
+        <div class="col-md-6"><input class="form-control" placeholder="Project title" aria-label="Project title" formControlName="title" [class]="cls(g.controls.title)">
+          @for (m of messages(g.controls.title, 'Project title'); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }</div>
+        <div class="col-md-6"><input class="form-control" placeholder="Technologies used" aria-label="Technologies used" formControlName="technologies" [class]="cls(g.controls.technologies)">
+          @for (m of messages(g.controls.technologies, 'Technologies'); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }</div>
+        <div class="col-12"><textarea class="form-control" placeholder="Description (20 characters or more)" aria-label="Project description" formControlName="description" [class]="cls(g.controls.description)"></textarea>
+          @for (m of messages(g.controls.description, 'Description'); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }</div>
+        <div class="col-md-10"><input class="form-control" placeholder="GitHub URL (optional)" aria-label="GitHub URL" formControlName="githubUrl" [class]="cls(g.controls.githubUrl)">
+          @for (m of messages(g.controls.githubUrl, 'GitHub URL', 'githubUrl'); track m) { <div class="invalid-feedback d-block">{{ m }}</div> }</div>
+        <div class="col-md-2"><button type="button" class="btn btn-outline-danger w-100" (click)="removeProject(i)">Remove</button></div>
+      </div>
+    }
+    <button type="button" class="btn btn-outline-primary" (click)="addProject()">Add Project</button>
+  </div></div>
+
+  @if (invalidSubmit && form.invalid) { <div class="alert alert-danger">Fix the highlighted fields to submit.</div> }
+  <button type="submit" class="btn btn-primary btn-lg" [disabled]="form.invalid">Submit application</button>
+</form>
+
+<details class="mt-4"><summary>Form state</summary>
+  <pre class="bg-white border p-3">valid: {{ form.valid }}  invalid: {{ form.invalid }}
+touched: {{ form.touched }}  untouched: {{ form.untouched }}
+dirty: {{ form.dirty }}  pristine: {{ form.pristine }}
+errors (form): {{ form.errors | json }}
+errors (account group): {{ form.controls.accountInformation.errors | json }}
+value: {{ liveValue | json }}</pre>
+</details>
