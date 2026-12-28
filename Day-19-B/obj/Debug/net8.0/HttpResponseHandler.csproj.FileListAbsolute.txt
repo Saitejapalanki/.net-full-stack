@@ -1,0 +1,15 @@
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\bin\Debug\net8.0\HttpResponseHandler.exe
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\bin\Debug\net8.0\HttpResponseHandler.deps.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\bin\Debug\net8.0\HttpResponseHandler.runtimeconfig.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\bin\Debug\net8.0\HttpResponseHandler.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\bin\Debug\net8.0\HttpResponseHandler.pdb
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.AssemblyInfoInputs.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.AssemblyInfo.cs
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.sourcelink.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\refint\HttpResponseHandler.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.pdb
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\HttpResponseHandler.genruntimeconfig.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-19-B\obj\Debug\net8.0\ref\HttpResponseHandler.dll

@@ -1,0 +1,15 @@
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\bin\Debug\net8.0\VehicleRentalSystem.exe
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\bin\Debug\net8.0\VehicleRentalSystem.deps.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\bin\Debug\net8.0\VehicleRentalSystem.runtimeconfig.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\bin\Debug\net8.0\VehicleRentalSystem.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\bin\Debug\net8.0\VehicleRentalSystem.pdb
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.AssemblyInfoInputs.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.AssemblyInfo.cs
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.csproj.CoreCompileInputs.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.sourcelink.json
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\refint\VehicleRentalSystem.dll
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.pdb
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\VehicleRentalSystem.genruntimeconfig.cache
+C:\Users\Lenovo\OneDrive\Documents\.Net-Full-Stack\Day-18\obj\Debug\net8.0\ref\VehicleRentalSystem.dll
